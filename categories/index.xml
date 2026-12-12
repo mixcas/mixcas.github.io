@@ -2,14 +2,14 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>Categories on Carlos Solares</title>
-		<link>http://carlossolar.es/categories/</link>
+		<link>https://carlossolar.es/categories/</link>
 		<description>Recent content in Categories on Carlos Solares</description>
 		<generator>Hugo</generator>
-		<language>es-MX</language>
+		<language>en</language>
 		
 		
 		
 		
-			<atom:link href="http://carlossolar.es/categories/index.xml" rel="self" type="application/rss+xml" />
+			<atom:link href="https://carlossolar.es/categories/index.xml" rel="self" type="application/rss+xml" />
 	</channel>
 </rss>

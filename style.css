@@ -47,9 +47,33 @@ summary {
 :root {
   --color-yellow: #f9dd72;
   --color-blue: #26adff;
-  --color-black: #060404;
-  --color-white: #ffffff;
+  --color-blue-soft: #8fc9e8;
+  --color-black: #0f0d0c;
+  --color-white: #f2ece4;
   --color-orange: #ff8c00;
+  /* Reused prose surfaces/ink so the rules below stay in sync. */
+  --color-prose-surface: #241b14;
+  --color-prose-ink: #e8ded4;
+  --color-rule: #2b231d;
+  --color-rule-strong: #4a382a;
+
+  /* Modular scale: 1.5rem (24px) base, 1.25 ratio.
+     meta -1, body 0, lg/h3 +1, h2 +2, h1 +3.
+     The base drops to 19px on narrow screens; every step follows. */
+  --text-body: 1.5rem; /* 24px desktop */
+  --text-meta: max(1rem, calc(var(--text-body) / 1.25)); /* 19.2px desktop, 16px floor */
+  --text-lg: calc(var(--text-body) * 1.25); /* 30px desktop */
+  --text-h3: var(--text-lg);
+  --text-h2: calc(var(--text-body) * 1.25 * 1.25); /* 37.5px desktop */
+  --text-h1: calc(var(--text-body) * 1.25 * 1.25 * 1.25); /* 46.875px desktop */
+  --leading-body: 1.5;
+  --leading-heading: 1.25;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --text-body: 1.1875rem; /* 19px mobile */
+  }
 }
 
 /* Fonts */
@@ -66,8 +90,8 @@ body {
   background-color: var(--color-black);
   color: var(--color-white);
   font-family: "Libertine", serif;
-  line-height: 1.45;
-  font-size: 1.4em;
+  line-height: var(--leading-body);
+  font-size: var(--text-body);
   margin: 16px;
 }
 
@@ -75,13 +99,50 @@ a {
   text-decoration: none;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  line-height: var(--leading-heading);
+}
+
+h1 {
+  font-size: var(--text-h1);
+}
+
+h2 {
+  font-size: var(--text-h2);
+}
+
+h3 {
+  font-size: var(--text-h3);
+}
+
+h4 {
+  font-size: var(--text-body);
+}
+
+header h2 {
+  margin-top: 0.5rem;
+}
+
 pre {
-  padding-left: 45px;
-  font-size: 0.8em;
+  margin: 1.5em 0;
+  padding: 1em 1.25em;
+  overflow-x: auto;
+  font-size: var(--text-meta);
+  line-height: 1.5;
+  color: var(--color-prose-ink);
+  background: var(--color-prose-surface);
+  border: 1px solid var(--color-rule);
+  border-left: 3px solid var(--color-orange);
+  border-radius: 2px;
+  tab-size: 2;
 }
 
 time {
   color: var(--color-yellow);
+  font-variant-numeric: tabular-nums;
 }
 
 .section {
@@ -95,13 +156,14 @@ time {
 
 h1 a {
   background: var(--color-orange);
-  color: var(--color-yellow);
+  color: var(--color-black);
   padding: 0.1em;
 }
 
-.content a {
+.content a,
+.log-list a {
   background: var(--color-blue);
-  color: var(--color-yellow);
+  color: var(--color-black);
   padding: 0.1em;
 }
 
@@ -122,7 +184,39 @@ ul.posts {
 }
 
 .posts time {
-  font-size: 0.6em;
+  font-size: var(--text-meta);
+}
+
+/* LOG INDEX */
+ul.log-list {
+  padding-left: 1.2em;
+}
+
+.log-list li {
+  list-style: disc;
+  margin: 0.25em 0;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  margin: 2.5em 0 0;
+  font-size: var(--text-meta);
+}
+
+.pagination a,
+.post-nav a {
+  color: var(--color-blue);
+}
+
+.pagination a:hover,
+.post-nav a:hover {
+  color: var(--color-blue-soft);
+}
+
+.pagination .older,
+.post-nav .older {
+  margin-left: auto;
 }
 
 /* SINGLE */
@@ -130,10 +224,230 @@ ul.posts {
   max-width: 720px;
 }
 
-.single .post pre {
-  max-width: 1000px;
-  word-break: break-word;
-  background: var(--color-white);
+.post h1 {
+  line-height: 1.25;
+  margin-bottom: 0.75em;
+}
+
+.post h1 a {
+  background: var(--color-blue);
   color: var(--color-black);
-  padding: 15px;
+  padding: 0.1em;
+}
+
+.content a:hover,
+.log-list a:hover,
+.post h1 a:hover {
+  background: var(--color-blue-soft);
+}
+
+.post h1 time {
+  font-size: var(--text-lg);
+  white-space: nowrap;
+}
+
+/* Optional cover, rendered between the heading and the body. No element is
+   emitted when a post has no cover, so there is no empty gap to hide. */
+.post-cover {
+  margin: 0 0 2em;
+}
+
+.post-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* PROSE */
+/* Compact reading styles for post bodies only; the home page and the shared
+   bio keep their existing look. */
+.post-body > :first-child {
+  margin-top: 0;
+}
+
+.post-body p {
+  margin: 1em 0;
+}
+
+.post-body h2,
+.post-body h3,
+.post-body h4 {
+  color: var(--color-orange);
+  font-weight: normal;
+  line-height: var(--leading-heading);
+  margin: 2em 0 0.6em;
+}
+
+.post-body h4 {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.post-body ul,
+.post-body ol {
+  margin: 1em 0;
+  padding-left: 1.4em;
+}
+
+.post-body li {
+  margin: 0.35em 0;
+}
+
+.post-body li::marker {
+  color: var(--color-orange);
+}
+
+.post-body blockquote {
+  margin: 1.5em 0;
+  padding: 0.25em 0 0.25em 1em;
+  color: #d8ccc2;
+  border-left: 3px solid var(--color-orange);
+  font-style: italic;
+}
+
+.post-body blockquote p {
+  margin: 0.5em 0;
+}
+
+.post-body code {
+  padding: 0.1em 0.3em;
+  color: var(--color-yellow);
+  background: var(--color-prose-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: 2px;
+  font-size: var(--text-meta);
+}
+
+.post-body pre code {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font-size: 1em;
+}
+
+.post-body table {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  margin: 1.5em 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--text-meta);
+}
+
+.post-body th,
+.post-body td {
+  padding: 0.4em 0.7em;
+  text-align: left;
+  border: 1px solid var(--color-rule);
+}
+
+.post-body th {
+  color: var(--color-orange);
+  font-weight: normal;
+}
+
+.post-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5em 0;
+}
+
+.post-body hr,
+.post-rule {
+  max-width: 720px;
+  margin: 2em 0;
+  border: 0;
+  border-top: 1px solid var(--color-rule-strong);
+}
+
+/* Prev/next area: date-ordered, rendered only when a neighbour exists. */
+.post-nav {
+  display: flex;
+  gap: 1em;
+  justify-content: space-between;
+  margin: 2.5em 0 0;
+  font-size: var(--text-meta);
+}
+
+/* CHROMA */
+/* Class-based highlighting (config.toml: noClasses = false). Warm tokens on a
+   near-black surface, kept close to the site's orange/yellow accents. */
+.chroma {
+  color: var(--color-prose-ink);
+  background-color: var(--color-prose-surface);
+}
+
+.chroma .c,
+.chroma .ch,
+.chroma .cm,
+.chroma .c1,
+.chroma .cs,
+.chroma .cp,
+.chroma .cpf {
+  color: #7d6a5d;
+  font-style: italic;
+}
+
+.chroma .k,
+.chroma .kc,
+.chroma .kd,
+.chroma .kn,
+.chroma .kp,
+.chroma .kr,
+.chroma .kt {
+  color: var(--color-orange);
+  font-weight: bold;
+}
+
+.chroma .s,
+.chroma .sa,
+.chroma .sb,
+.chroma .sc,
+.chroma .dl,
+.chroma .sd,
+.chroma .s1,
+.chroma .s2,
+.chroma .se,
+.chroma .sh,
+.chroma .si,
+.chroma .sx,
+.chroma .sr,
+.chroma .ss {
+  color: var(--color-yellow);
+}
+
+.chroma .m,
+.chroma .mb,
+.chroma .mf,
+.chroma .mh,
+.chroma .mi,
+.chroma .il,
+.chroma .mo {
+  color: #ffb86c;
+}
+
+.chroma .nf,
+.chroma .fm {
+  color: #ffb86c;
+}
+
+.chroma .nb,
+.chroma .bp {
+  color: #9ecbff;
+}
+
+.chroma .o,
+.chroma .ow {
+  color: #ff9d5c;
+}
+
+.chroma .p {
+  color: #cbbfb5;
+}
+
+.chroma .err {
+  color: #ff5f5f;
 }

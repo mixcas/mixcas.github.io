@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  
   <url>
-    <loc>http://carlossolar.es/</loc>
-  </url><url>
-    <loc>http://carlossolar.es/categories/</loc>
-  </url><url>
-    <loc>http://carlossolar.es/tags/</loc>
+    <loc>https://carlossolar.es/</loc>
   </url>
+  
+  
+  <url>
+    <loc>https://carlossolar.es/categories/</loc>
+  </url>
+  
+  <url>
+    <loc>https://carlossolar.es/tags/</loc>
+  </url>
+  
 </urlset>
